@@ -1,0 +1,62 @@
+
+:root {
+  --color-bg: #F7F7F7;
+  --color-text: #23262D;
+}
+
+[data-theme="dark"] {
+  --color-bg: #23262D;
+  --color-text: #FFFFFF;
+}
+
+:root {
+  --color-accent: #FFC964;        /* badge frame, service icons */
+  --color-label: #FFA600;         /* "About Us" / "Our Services" */
+  --color-icon: #FEA500;          /* service icons (MEASURED in Figma Colors panel, same in both themes) */
+  --color-heading: #23262D;       /* About + services headings (Light value ESTIMATED) */
+  --color-text-muted: #4A4A4A;    /* About paragraph (ESTIMATED) */
+  --color-text-soft: #6B6B6B;     /* service descriptions (ESTIMATED) */
+  --color-on-image: #FFFFFF;      /* gallery captions (on photos) */
+  --color-image-overlay: rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] {
+  --color-accent: #FFC964;
+  --color-label: #FFA600;
+  --color-icon: #FEA500;
+  --color-heading: #F5F5F5;
+  --color-text-muted: #D0D1D4;
+  --color-text-soft: #A8AAB0;
+  --color-on-image: #FFFFFF;
+  --color-image-overlay: rgba(0, 0, 0, 0.22);
+}
+
+:root {
+  --color-panel-bg: #ECECEC;
+  --color-card-bg: #ECECEC;
+  --color-dot: #D5D5D5;
+  --color-cta-bg: #E1E1E1;
+  --color-btn-bg: #23262D;
+  --color-btn-text: #FFFFFF;
+  --color-line: #23262D;
+  --color-gal-name: #8C8C8C;
+  --color-find: rgba(35, 38, 45, 0.56);
+  --color-footer-bg: #FFFFFF;
+  --color-footer-text: #393C42;
+  --color-footer-bar: #23262D;
+  }
+
+[data-theme="dark"] {
+  --color-panel-bg: #373A40;
+  --color-card-bg: #606267;
+  --color-dot: #ADAEB0;
+  --color-cta-bg: #393C42;
+  --color-btn-bg: #F7F7F7;
+  --color-btn-text: #23262D;
+  --color-line: #FFFFFF;
+  --color-gal-name: #FFFFFF;
+  --color-find: rgba(255, 255, 255, 0.56);
+  --color-footer-bg: #FFFFFF;
+  --color-footer-text: #393C42;
+  --color-footer-bar: #23262D;
+  }

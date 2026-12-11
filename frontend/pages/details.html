@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dish Details | Loqma</title>
+
+  <script src="../js/session.js"></script>
+  <script src="../js/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Manrope:wght@500;600&family=Playfair+Display+SC:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/details.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="details-page">
+    <p class="details-back"><a href="listing.html">&larr; Back to menu</a></p>
+
+    <!-- Shown when the id is missing or invalid -->
+    <section id="details-error" class="details-error" hidden>
+      <h1>Dish not found</h1>
+      <p>We couldn't find that dish. It may have been removed.</p>
+      <a class="details-btn" href="listing.html">Browse the menu</a>
+    </section>
+
+    <!-- Shown when the dish is found -->
+    <div id="details-content" hidden>
+      <section class="details-top">
+        <div class="details-gallery">
+          <div class="details-main-wrap">
+            <img id="details-main-img" class="details-main-img" src="" alt="">
+          </div>
+          <div id="details-thumbs" class="details-thumbs"></div>
+        </div>
+
+        <div class="details-info">
+          <p id="details-category" class="details-category"></p>
+          <h1 id="details-name" class="details-name"></h1>
+          <p id="details-rating" class="details-rating"></p>
+          <p id="details-price" class="details-price"></p>
+          <p id="details-short" class="details-short"></p>
+
+          <div class="details-buy">
+            <div class="details-qty">
+              <button id="details-minus" type="button" aria-label="Decrease quantity">-</button>
+              <input id="details-qty-input" type="number" min="1" max="20" value="1" aria-label="Quantity">
+              <button id="details-plus" type="button" aria-label="Increase quantity">+</button>
+            </div>
+            <button id="details-add" type="button" class="details-btn">Add to cart</button>
+          </div>
+          <p id="details-status" class="details-status" role="status"></p>
+        </div>
+      </section>
+
+      <section class="details-tabs">
+        <div class="details-tab-buttons" role="tablist">
+          <button type="button" class="details-tab-btn active" data-tab="description" role="tab">Description</button>
+          <button type="button" class="details-tab-btn" data-tab="info" role="tab">Info</button>
+          <button type="button" class="details-tab-btn" data-tab="reviews" role="tab">Reviews</button>
+        </div>
+        <div id="tab-description" class="details-tab-panel active" role="tabpanel"></div>
+        <div id="tab-info" class="details-tab-panel" role="tabpanel"></div>
+        <div id="tab-reviews" class="details-tab-panel" role="tabpanel"></div>
+      </section>
+
+      <section class="details-related">
+        <h2>You may also like</h2>
+        <div id="details-related-grid" class="details-related-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/components.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/details.js"></script>
+</body>
+</html>

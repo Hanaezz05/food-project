@@ -1,0 +1,272 @@
+/* Details page styles. Prefix: details- */
+/* Colors use only --color-bg and --color-text so Light/Dark works. */
+
+.details-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* The hidden attribute must win over any display rule below */
+.details-page [hidden] { display: none !important; }
+
+.details-back a {
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.75;
+}
+.details-back a:hover { opacity: 1; text-decoration: underline; }
+
+/* ----- Buttons ----- */
+.details-btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.details-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* ----- Error state ----- */
+.details-error {
+  text-align: center;
+  padding: 80px 0;
+}
+.details-error h1 { margin-bottom: 12px; }
+.details-error p { margin-bottom: 24px; opacity: 0.8; }
+
+/* ----- Top section: gallery + info ----- */
+.details-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 16px;
+}
+
+.details-main-wrap {
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 4 / 3;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+.details-main-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+/* The three "views" crop the same photo differently */
+.view-full  { transform: scale(1); transform-origin: center; }
+.view-left  { transform: scale(1.7); transform-origin: 15% 50%; }
+.view-right { transform: scale(1.7); transform-origin: 85% 50%; }
+
+.details-thumbs {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+.details-thumb {
+  width: 84px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.details-thumb:hover { opacity: 1; }
+.details-thumb.active {
+  opacity: 1;
+  border-color: var(--color-text);
+}
+.details-thumb-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ----- Info column ----- */
+.details-category {
+  margin: 0 0 8px;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.details-name {
+  margin: 0 0 12px;
+  font-size: 40px;
+  line-height: 1.15;
+}
+.details-rating {
+  margin: 0 0 8px;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+}
+.details-price {
+  margin: 0 0 16px;
+  font-size: 32px;
+  font-weight: 700;
+}
+.details-short {
+  margin: 0 0 28px;
+  font-size: 18px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.details-buy {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.details-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid color-mix(in srgb, var(--color-text) 35%, transparent);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.details-qty button {
+  width: 44px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: 22px;
+  cursor: pointer;
+}
+.details-qty button:hover {
+  background: color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+.details-qty input {
+  width: 52px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.details-qty input::-webkit-outer-spin-button,
+.details-qty input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.details-status {
+  min-height: 24px;
+  margin-top: 14px;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+}
+
+/* ----- Tabs ----- */
+.details-tabs { margin-top: 56px; }
+.details-tab-buttons {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--color-text) 20%, transparent);
+}
+.details-tab-btn {
+  padding: 12px 22px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--color-text);
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.details-tab-btn:hover { opacity: 1; }
+.details-tab-btn.active {
+  opacity: 1;
+  border-bottom-color: var(--color-text);
+}
+
+.details-tab-panel {
+  display: none;
+  padding: 24px 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.details-tab-panel.active { display: block; }
+
+.details-info-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.details-info-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 15%, transparent);
+}
+.details-review {
+  margin: 0 0 18px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+/* ----- Related items ----- */
+.details-related { margin-top: 56px; }
+.details-related h2 { margin: 0 0 20px; font-size: 30px; }
+.details-related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.details-related-card {
+  display: block;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.details-related-card:hover { transform: translateY(-4px); }
+.details-related-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.details-related-card h3 { margin: 12px 0 4px; font-size: 20px; }
+.details-related-card p {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  opacity: 0.8;
+}
+
+/* ----- Smaller screens ----- */
+@media (max-width: 900px) {
+  .details-top { grid-template-columns: 1fr; gap: 28px; }
+  .details-related-grid { grid-template-columns: repeat(2, 1fr); }
+  .details-name { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .details-related-grid { grid-template-columns: 1fr; }
+}

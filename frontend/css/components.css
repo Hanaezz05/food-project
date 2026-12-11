@@ -1,0 +1,53 @@
+/* Header and footer for the INNER pages (our own design, not from Figma) */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.site-logo {
+  font-family: "Playfair Display SC", serif;
+  font-size: 28px;
+}
+
+.site-nav {
+  display: flex;
+  gap: 40px;
+}
+
+.site-nav a {
+  font-family: "EB Garamond", serif;
+  font-size: 20px;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.site-theme-btn {
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  background: transparent;
+  color: inherit;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.site-footer {
+  padding: 30px 60px;
+  text-align: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+}
+.site-header,.site-nav{flex-wrap:wrap;gap:16px}.site-nav{align-items:center}#account-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration | Loqma </title>   
+
+  <script src="../js/session.js"></script>
+  <script src="../js/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Manrope:wght@500;600&family=Playfair+Display+SC:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/auth.css">   
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="auth-page"><section class="auth-visual"><div><p>FRESH FOOD · GOOD MOOD</p><h2>Something delicious awaits.</h2></div></section><section class="auth-panel"><p class="auth-kicker">Loqma</p><h1>Create your account</h1><p>Join us and discover your next favorite meal.</p><form id="auth-form" data-mode="register" novalidate><div class="auth-field"><label for="auth-name">Full name</label><div class="auth-input"><input id="auth-name" type="text" autocomplete="name" required aria-describedby="error-name"></div><small id="error-name" class="auth-error"></small></div><div class="auth-field"><label for="auth-email">Email address</label><div class="auth-input"><input id="auth-email" type="email" autocomplete="email" required aria-describedby="error-email"></div><small id="error-email" class="auth-error"></small></div><div class="auth-field"><label for="auth-password">Password</label><div class="auth-input"><input id="auth-password" type="password" autocomplete="new-password" required aria-describedby="error-password"><button type="button" class="auth-toggle" data-target="auth-password" aria-label="Show password">Show</button></div><small id="error-password" class="auth-error"></small></div><div class="auth-field"><label for="auth-confirm">Confirm password</label><div class="auth-input"><input id="auth-confirm" type="password" autocomplete="new-password" required aria-describedby="error-confirm"><button type="button" class="auth-toggle" data-target="auth-confirm" aria-label="Show confirm password">Show</button></div><small id="error-confirm" class="auth-error"></small></div><button class="auth-primary" type="submit">Create account</button><p id="auth-status" role="status"></p></form><p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p><p class="auth-demo">Browser-only demo. One local profile; passwords are verified locally using a salted hash. Use sample details.</p></section></main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/components.js"></script>
+  <script src="../js/auth.js"></script>   
+</body>
+</html>

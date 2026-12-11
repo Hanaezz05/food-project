@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loqma App</title>
+
+  <script src="js/session.js"></script>
+  <script src="js/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Manrope:wght@500;600;700&family=Raleway:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Playfair+Display+SC:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing-hero.css">
+  <link rel="stylesheet" href="css/landing-mid.css">
+  <link rel="stylesheet" href="css/landing-lower.css">
+<style>#home-account{display:none}</style>
+</head>
+<body>
+  <div id="home-account"><span></span><a href="pages/listing.html">Menu</a><a href="pages/cart.html">Cart</a><button type="button">Logout</button></div>
+
+  <button class="theme-toggle" onclick="toggleTheme()">Light / Dark</button>
+
+  <div class="page-frame">
+
+    
+    <section class="hero-section" id="top">
+      <img class="hero-bg" src="assets/images/landing/hero.jpg" alt="Restaurant table with glasses">
+      <a class="hero-logo" href="index.html">LOGO</a>
+      <nav class="hero-nav">
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact us</a>
+        <a href="#location">Location</a>
+      </nav>
+      <a class="hero-book-btn" href="pages/listing.html">Order Now</a>
+      <div class="hero-line"></div>
+      <a class="hero-scroll" href="#about" aria-label="Scroll down">
+        <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 8.5 L11.5 15 L18 8.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <h1 class="hero-title">Find Your Perfect Meal – Delivered Fresh, Anywhere</h1>
+      <p class="hero-subtitle">Explore Top Restaurants With Fresh Dishes, Great Prices, And Delivery To Your Door</p>
+    </section>
+
+    
+    <section class="mid-section">
+
+      <!-- 35 years badge -->
+      <div class="mid-badge">
+        <span class="mid-badge-num">35</span>
+        <span class="mid-badge-text">years<br>of experience</span>
+      </div>
+
+      <!-- About title -->
+      <div class="mid-about-head" id="about">
+        <span class="mid-label">About Us</span>
+        <h2 class="mid-about-title">Who We Are: Crafting<br>Memorable Meals, One<br>Delivery At A Time</h2>
+      </div>
+
+      <!-- About paragraph -->
+      <p class="mid-about-text">At our core, we believe that every meal deserves to feel like home. With a passion for quality and personalized service, we carefully curate a selection of restaurants that cater to every taste, from cozy neighborhood kitchens to fine dining. Our commitment is to provide not just a meal, but an experience where good moments are shared, ensuring freshness, convenience, and an exceptional service at every step of your order.</p>
+
+      <!-- Gallery: 4 photos, exactly 254 x 373 -->
+      <a class="mid-photo mid-photo-1" href="pages/listing.html"><img src="assets/images/landing/mid-1.jpg" width="254" height="373" alt="Pizza"><span>Pizza</span></a>
+      <a class="mid-photo mid-photo-2" href="pages/listing.html"><img src="assets/images/landing/mid-2.jpg" width="254" height="373" alt="Burgers"><span>Burgers</span></a>
+      <a class="mid-photo mid-photo-3" href="pages/listing.html"><img src="assets/images/landing/mid-3.jpg" width="254" height="373" alt="Desserts"><span>Desserts</span></a>
+      <a class="mid-photo mid-photo-4" href="pages/listing.html"><img src="assets/images/landing/mid-4.jpg" width="254" height="373" alt="Drinks"><span>Drinks</span></a>
+
+      <!-- Services heading -->
+      <div class="mid-svc-head" id="services">
+        <span class="mid-label">Our Services</span>
+        <h3 class="mid-svc-title">Experience Freshness,<br>Convenience, And Care</h3>
+      </div>
+
+      <!-- Services row 1 (3 items, next to the heading) -->
+      <div class="mid-svc-row mid-svc-row1">
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><h4>Fast Delivery</h4><p>Hot meals leave the kitchen and reach your door in about thirty minutes, wherever you are.</p></div>
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><h4>Live Tracking</h4><p>Follow your order on the map from the moment it is confirmed until it arrives.</p></div>
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg><h4>Easy Payment</h4><p>Pay by card, wallet or cash on delivery. The total is always clear before you confirm.</p></div>
+      </div>
+
+      
+      <div class="mid-svc-row mid-svc-row2">
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><h4>24/7 Support</h4><p>Something wrong with your order? Our team is ready to help at any hour of the day.</p></div>
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><path d="M16.5 9.4L7.5 4.21M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg><h4>Safe Packaging</h4><p>Sealed, insulated boxes keep every dish fresh and warm until you open it.</p></div>
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><h4>Scheduled Orders</h4><p>Plan ahead and choose the exact time you want your lunch or dinner delivered.</p></div>
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><h4>Group Orders</h4><p>Invite friends or coworkers to one cart, then split the bill with a single tap.</p></div>
+      </div>
+
+      
+      <div class="mid-svc-row mid-svc-row3">
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><h4>Gift Cards</h4><p>Send a meal to someone you care about with a digital card for any restaurant.</p></div>
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg><h4>Daily Offers</h4><p>New discounts from your favorite restaurants appear every day, free to use.</p></div>
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><h4>Loyalty Rewards</h4><p>Collect points with every order and exchange them for free dishes and delivery.</p></div>
+        <div class="mid-svc"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><h4>Order Pickup</h4><p>Prefer to collect it yourself? Order ahead and skip the line at the restaurant.</p></div>
+      </div>
+
+    </section>
+    
+
+    <section class="lower-section">
+      <img class="lower-why-photo" src="assets/images/landing/lower-1.jpg" width="471" height="438" alt="Fresh drinks on a bar counter">
+      <span class="lower-label lower-why-label">Why Choose Us</span>
+      <h2 class="lower-title lower-why-title">Unmatched Quality, Trust, And Service</h2>
+      <div class="lower-faq">
+        <div class="lower-faq-item">
+          <button type="button" class="lower-faq-q"><span>What payment methods are accepted?</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5l4 4 4-4"/></svg></button>
+          <p class="lower-faq-a">We accept cash on delivery, credit and debit cards, and mobile wallets.</p>
+        </div>
+        <div class="lower-faq-item">
+          <button type="button" class="lower-faq-q"><span>Is delivery included in the price?</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5l4 4 4-4"/></svg></button>
+          <p class="lower-faq-a">Delivery fees are shown clearly at checkout before you confirm your order.</p>
+        </div>
+        <div class="lower-faq-item">
+          <button type="button" class="lower-faq-q"><span>Can I order for a group?</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5l4 4 4-4"/></svg></button>
+          <p class="lower-faq-a">Yes. Add items for everyone to one cart and split the bill at checkout.</p>
+        </div>
+        <div class="lower-faq-item lower-open">
+          <button type="button" class="lower-faq-q"><span>How can I track my order?</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5l4 4 4-4"/></svg></button>
+          <p class="lower-faq-a">After you confirm, open the tracking page to follow your order from the kitchen to your door. You will also see the estimated arrival time.</p>
+        </div>
+      </div>
+
+      <span class="lower-label lower-test-label">Testimonials</span>
+      <h2 class="lower-title lower-test-title">What Our Clients Say</h2>
+      <button type="button" class="lower-arrow lower-prev" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 7H2M6 3L2 7l4 4"/></svg></button>
+      <button type="button" class="lower-arrow lower-next" aria-label="Next"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+      <div class="lower-test-card">
+        <img class="lower-avatar lower-avatar-img" src="assets/images/landing/avatar-stephen.jpg" width="74" height="74" alt="Stephen">
+        <h4>Stephen</h4>
+        <span class="lower-test-meta"><b>Food Lover</b> &middot; 27 reviews</span>
+        <span class="lower-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lower-test-time">6 months ago</span>
+        <p>The order arrived hot, the packaging was neat, and the driver was polite and quick.</p>
+        <span class="lower-google">G</span>
+      </div>
+      <div class="lower-test-card">
+        <img class="lower-avatar lower-avatar-img" src="assets/images/landing/avatar-robert.jpg" width="74" height="74" alt="Robert">
+        <h4>Robert</h4>
+        <span class="lower-test-meta"><b>Food Lover</b> &middot; 27 reviews</span>
+        <span class="lower-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lower-test-time">2 months ago</span>
+        <p>Great choice of restaurants and the tracking page is accurate. My dinner came on time.</p>
+        <span class="lower-google">G</span>
+      </div>
+      <div class="lower-test-card">
+        <span class="lower-avatar">MH</span>
+        <h4>Mona</h4>
+        <span class="lower-test-meta"><b>Food Lover</b> &middot; 27 reviews</span>
+        <span class="lower-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lower-test-time">3 months ago</span>
+        <p>Lunch for the whole office in one order. Splitting the bill was easy and the food was fresh.</p>
+        <span class="lower-google">G</span>
+      </div>
+      <div class="lower-test-card">
+        <span class="lower-avatar">KS</span>
+        <h4>Karim</h4>
+        <span class="lower-test-meta"><b>Food Lover</b> &middot; 27 reviews</span>
+        <span class="lower-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lower-test-time">4 months ago</span>
+        <p>The burger was still hot after thirty minutes on the road. I will order again.</p>
+        <span class="lower-google">G</span>
+      </div>
+      <div class="lower-test-card">
+        <span class="lower-avatar">LN</span>
+        <h4>Laila</h4>
+        <span class="lower-test-meta"><b>Food Lover</b> &middot; 27 reviews</span>
+        <span class="lower-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lower-test-time">5 months ago</span>
+        <p>Dessert arrived cold and beautifully packed. Support answered me in minutes.</p>
+        <span class="lower-google">G</span>
+      </div>
+      <div class="lower-test-card">
+        <span class="lower-avatar">YF</span>
+        <h4>Youssef</h4>
+        <span class="lower-test-meta"><b>Food Lover</b> &middot; 27 reviews</span>
+        <span class="lower-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lower-test-time">6 months ago</span>
+        <p>Fair prices and no hidden fees. The total at checkout was exactly what I paid.</p>
+        <span class="lower-google">G</span>
+      </div>
+      <div class="lower-test-card">
+        <span class="lower-avatar">HE</span>
+        <h4>Hana</h4>
+        <span class="lower-test-meta"><b>Food Lover</b> &middot; 27 reviews</span>
+        <span class="lower-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lower-test-time">7 months ago</span>
+        <p>Found my favorite pizza place in two taps. Delivery was faster than promised.</p>
+        <span class="lower-google">G</span>
+      </div>
+      <div class="lower-test-card">
+        <span class="lower-avatar">OZ</span>
+        <h4>Omar</h4>
+        <span class="lower-test-meta"><b>Food Lover</b> &middot; 27 reviews</span>
+        <span class="lower-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lower-test-time">8 months ago</span>
+        <p>Clean packaging, a correct order and a friendly driver. The best delivery app I use.</p>
+        <span class="lower-google">G</span>
+      </div>
+      <div class="lower-dots"><span></span><span></span><span></span><span></span></div>
+
+      <span class="lower-label lower-area-label">Service Areas</span>
+      <h2 class="lower-title lower-area-title">Explore Our Extensive Delivery Areas</h2>
+      <p class="lower-area-text">Explore the neighborhoods we deliver to, from busy city centers to quiet residential streets. Fresh meals from your favorite restaurants reach your door quickly, wherever you are.</p>
+      <span class="lower-gal-line"></span>
+      <img class="lower-gal-left" src="assets/images/landing/lower-3.jpg" width="300" height="315" alt="Chocolate dessert with ice cream">
+      <img class="lower-gal-right" src="assets/images/landing/lower-4.jpg" width="360" height="462" alt="Restaurant dining table">
+      <img class="lower-gal-main" src="assets/images/landing/lower-2.jpg" width="662" height="465" alt="Hot pizza with melted cheese">
+      <span class="lower-gal-dash"></span>
+      <span class="lower-gal-name">Montaza</span>
+      <span class="lower-gal-find" id="location">Find<br>Your Location</span>
+
+      <div class="lower-cta">
+        <p>Discover your ideal meal effortlessly. Browse our curated restaurants and enjoy great food and fast delivery.</p>
+        <a class="lower-cta-btn" href="pages/listing.html">Order now and enjoy your meal</a>
+      </div>
+
+      <footer class="lower-footer">
+        <div class="lower-foot-top" id="contact">
+          <span class="lower-foot-logo">LOGO</span>
+          <ul class="lower-foot-list lower-foot-c1">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/listing.html">Services</a></li>
+            <li><a href="pages/about.html">About Us</a></li>
+          </ul>
+          <ul class="lower-foot-list lower-foot-c2">
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#location">Locations</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+          <div class="lower-foot-info">
+            <b>Contact Info</b>
+            <span><svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1l2 3-1.2 1.2a8 8 0 0 0 5 5L10 9l3 2-1 2C6 13 1 8 1 2z"/></svg>+20 100 000 0000</span>
+            <span><svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0a5 5 0 0 0-5 5c0 3.5 5 9 5 9s5-5.500 5-9a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>Alexandria, Egypt</span>
+          </div>
+          <ul class="lower-foot-list lower-foot-c4">
+            <li>support@loqma.com</li>
+            <li>orders@loqma.com</li>
+            <li>info@loqma.com</li>
+          </ul>
+        </div>
+        <div class="lower-foot-bar">
+          <span>&copy; 2026 Loqma  website. All Rights Reserved.</span>
+          <div class="lower-social"><a href="#">in</a><a href="#"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2.5" y="2.5" width="21" height="21" rx="6"/><circle cx="13" cy="13" r="5"/><circle cx="19.2" cy="6.8" r="0.8" fill="currentColor"/></svg></a><a href="#">f</a></div>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>
