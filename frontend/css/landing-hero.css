@@ -1,0 +1,146 @@
+.hero-section {
+  position: relative;
+  width: 1280px;
+  height: 785px;
+  overflow: hidden;
+}
+
+/* Photo: exactly 1280 x 785 */
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 785px;
+  object-fit: cover;
+}
+
+/* Dark layer: black at 58% */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 1;
+}
+
+.hero-logo {
+  position: absolute;
+  z-index: 2;
+  top: 45px;
+  left: 59px;
+  width: 111px;
+  height: 53px;
+  font-family: "Playfair Display SC", serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 53px;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+
+.hero-nav {
+  position: absolute;
+  z-index: 2;
+  top: 58px;
+  left: 295px;
+  display: flex;
+  gap: 52.06px;
+}
+
+.hero-nav a {
+  display: block;
+  height: 26px;
+  font-family: "EB Garamond", serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 25.41px;
+  letter-spacing: -0.44px;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.hero-book-btn {
+  position: absolute;
+  z-index: 2;
+  top: 54px;
+  left: 1122px;
+  width: 99px;
+  height: 42px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 25.41px;
+  letter-spacing: -0.44px;
+  color: #23262D;
+  white-space: nowrap;
+}
+
+.hero-line {
+  position: absolute;
+  z-index: 2;
+  top: 134px;
+  left: 59px;
+  width: 1162px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hero-scroll {
+  position: absolute;
+  z-index: 2;
+  top: 728px;
+  left: 629px;
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+.hero-scroll svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
+
+.hero-title {
+  position: absolute;
+  z-index: 2;
+  top: 337px;
+  left: 119px;
+  width: 1042px;
+  height: 31px;
+  text-align: center;
+  font-family: "EB Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 30.03px;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.hero-subtitle {
+  position: absolute;
+  z-index: 2;
+  top: 398px;
+  left: 159px;
+  width: 961px;
+  height: 39px;
+  text-align: center;
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 38.45px;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+  opacity: 0.92;
+  white-space: nowrap;
+}

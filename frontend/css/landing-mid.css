@@ -1,0 +1,213 @@
+.mid-section {
+  position: relative;
+  width: 1280px;
+  height: 1702px;          
+  overflow: hidden;
+}
+
+
+.mid-section > * { position: absolute; }
+.mid-badge > * { position: absolute; }
+
+
+
+.mid-label {
+  display: block;
+  height: 32px;
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 31.37px;
+  letter-spacing: 3px;
+  color: var(--color-label);
+}
+
+/* ---------- 35 badge frame (Figma "Rectangle 2"): 194 x 106.18 at left 83, Figma top 926.36 (MEASURED) ---------- */
+.mid-badge {
+  top: 141.36px;
+  left: 83px;
+  width: 194px;
+  height: 106.18px;
+  /* gold corner brackets (#FFC964): the top and bottom lines have a gap in the middle */
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) top left / 31% 3px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) top right / 31% 3px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) bottom left / 31% 3px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) bottom right / 31% 3px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) left / 3px 100% no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) right / 3px 100% no-repeat;
+}
+
+/* "35": MEASURED Raleway 700, 43.91px, #FFFFFF, box 49.5 x 51.09 at 24px / 24px inside the frame */
+.mid-badge-num {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 49.5px;
+  height: 51.09px;
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 43.91px;
+  line-height: 51.09px;
+  color: var(--color-text);
+}
+
+/* "years of experience": ESTIMATED serif 16px / 18px, vertically centered, starts 88px from the frame edge */
+.mid-badge-text {
+  position: absolute;
+  top: 50%;
+  left: 88px;
+  transform: translateY(-50%);
+  font-family: "EB Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 18px;
+  color: var(--color-text);
+}
+
+/* ---------- About title group: 288 x 171 at left 333, Figma top 909 (MEASURED) ---------- */
+.mid-about-head {
+  top: 124px;
+  left: 333px;
+  width: 288px;
+  height: 171px;
+}
+
+/* MEASURED: Roslindale (Deck Narrow Bold) 700, 28px, line-height 42px, letter-spacing -0.55px, #F5F5F5, box 288 x 126 at Figma top 954.
+   Roslindale is a paid font (not on Google Fonts). Order: the real font if installed/added via @font-face,
+   then Playfair Display Bold (closest free high-contrast bold serif), then Georgia. */
+.mid-about-title {
+  margin-top: 13px;
+  width: 288px;
+  height: 126px;
+  font-family: "Roslindale Deck Narrow", "Roslindale", "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 42px;
+  letter-spacing: -0.55px;
+  text-transform: capitalize;   /* Figma: Case = Title case */
+  color: var(--color-heading);
+  white-space: nowrap;
+}
+
+/* ---------- About paragraph: 519 x 220 at left 677, Figma top 885 (MEASURED) ---------- */
+.mid-about-text {
+  top: 100px;
+  left: 677px;
+  width: 519px;
+  height: 220px;
+  overflow: hidden;
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 14px;           
+  line-height: 31.4px;       
+  color: var(--color-text-muted);
+}
+
+/* ---------- Gallery: 4 photos, each 254 x 373, top 1263 (MEASURED) ---------- */
+.mid-photo {
+  top: 478px;
+  width: 254px;
+  height: 373px;
+  display: block;
+  overflow: hidden;
+}
+
+.mid-photo-1 { left: 75px; }
+.mid-photo-2 { left: 366px; }   
+.mid-photo-3 { left: 657px; }
+.mid-photo-4 { left: 948px; }
+
+.mid-photo img {
+  width: 254px;
+  height: 373px;
+  object-fit: cover;
+}
+
+.mid-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-image-overlay);
+}
+
+.mid-photo span {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "EB Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;           /* ESTIMATED */
+  line-height: 26px;
+  color: var(--color-on-image);
+}
+
+/* ---------- Services heading: 265 x 119.71 at left 80, Figma top 1756.29 (MEASURED) ---------- */
+.mid-svc-head {
+  top: 971.29px;
+  left: 80px;
+  width: 265px;
+  height: 119.71px;
+}
+
+.mid-svc-title {
+  margin-top: 14px;
+  font-family: "EB Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 22px;           /* ESTIMATED */
+  line-height: 36.85px;      /* ESTIMATED (label 32 + 14 + 2 lines = 119.7) */
+  letter-spacing: -0.4px;
+  color: var(--color-heading);
+  white-space: nowrap;
+}
+
+/* ---------- Services rows: every item is 278 px wide ---------- */
+.mid-svc-row { display: flex; }
+
+.mid-svc-row1 { top: 963px;  left: 357px; width: 846px;  height: 137px; gap: 6px; }  /* MEASURED (Figma 357, 1748) */
+.mid-svc-row2 { top: 1190px; left: 70px;  width: 1139px; height: 139px; gap: 9px; }  /* MEASURED (Figma 70, 1975) */
+.mid-svc-row3 { top: 1440px; left: 70px;  width: 1139px; height: 139px; gap: 9px; }  /* ESTIMATED (Figma ~2225) */
+
+/* The Dark frame in Figma has nothing in row 3. Keep the space, hide the content.
+   Delete this rule if the team decides to show row 3 in both themes. */
+[data-theme="dark"] .mid-svc-row3 { visibility: hidden; }
+
+.mid-svc {
+  width: 278px;
+  text-align: center;
+}
+
+.mid-svc svg {
+  display: block;
+  width: 34.4px;             /* MEASURED: icon group 34.4 x 32.5 */
+  height: 32.5px;
+  margin: 0 auto;
+  fill: none;
+  stroke: var(--color-icon);   /* MEASURED #FEA500 */
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mid-svc h4 {
+  margin-top: 9px;
+  font-family: "EB Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 17px;           
+  line-height: 24px;
+  color: var(--color-heading);
+}
+
+.mid-svc p {
+  width: 232px;
+  margin: 14px auto 0;
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 12px;           
+  line-height: 18px;
+  color: var(--color-text-soft);
+}

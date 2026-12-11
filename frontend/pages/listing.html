@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Loqma </title>
+
+  <script src="../js/session.js"></script>
+  <script src="../js/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Manrope:wght@500;600&family=Playfair+Display+SC:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/listing.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="listing-page">
+    <section class="listing-intro">
+      <p class="listing-eyebrow">FRESH FOOD · YOUR FAVORITES</p>
+      <h1>Explore our menu</h1>
+      <p>From a quick bite to a sweet treat, find something you love.</p>
+    </section>
+    <section class="listing-controls" aria-label="Menu filters">
+      <label>Search food<input id="listing-search" type="search" placeholder="Try pizza or chocolate..."></label>
+      
+      <label>Sort by<select id="listing-sort"><option value="default">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Highest rated</option><option value="name">Name: A–Z</option></select></label>
+      <button id="listing-reset" type="button" class="listing-secondary">Reset filters</button>
+    </section>
+    <nav id="listing-categories" class="listing-categories" aria-label="Food categories"></nav>
+    <div class="listing-results"><h2 id="listing-heading">All dishes</h2><p id="listing-count" aria-live="polite"></p></div>
+    <div id="listing-grid" class="listing-sections"></div>
+    <section id="listing-empty" class="listing-empty" hidden><h2>No results found</h2><p>Try another search or reset your filters.</p></section>
+    <p id="listing-status" class="listing-status" role="status"></p>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/components.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart.js" onerror="this.remove()"></script>
+  <script src="../js/listing.js"></script>
+</body>
+</html>

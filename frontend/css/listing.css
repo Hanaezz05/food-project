@@ -1,0 +1,388 @@
+.listing-page {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 32px 64px;
+  font-family: Manrope, sans-serif;
+  min-height: 75vh;
+}
+
+.listing-intro {
+  padding: 42px 28px;
+  background: var(--color-panel-bg);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.listing-eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.listing-intro h1 {
+  font: 700 clamp(36px, 5vw, 60px)/1.1 'EB Garamond', serif;
+  margin: 12px 0;
+  color: var(--color-heading);
+}
+
+.listing-intro p:last-child {
+  color: var(--color-text-muted);
+}
+
+.listing-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+  margin: 30px 0;
+}
+
+.listing-controls label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.listing-controls input,
+.listing-controls select,
+.listing-secondary {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--color-text-soft);
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.listing-page button {
+  cursor: pointer;
+}
+
+.listing-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.listing-results h2,
+.listing-empty h2 {
+  font: 700 32px 'EB Garamond', serif;
+}
+
+.listing-results p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.listing-card {
+  background: var(--color-panel-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s;
+}
+
+.listing-card:hover {
+  transform: translateY(-3px);
+}
+
+.listing-card img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+}
+
+.listing-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.listing-card-meta,
+.listing-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.listing-card-meta {
+  font-size: 12px;
+}
+
+.listing-rating {
+  background: var(--color-accent);
+  color: #23262D;
+  padding: 4px 9px;
+  border-radius: 20px;
+}
+
+.listing-card h3 {
+  font: 700 26px/1.1 'EB Garamond', serif;
+}
+
+.listing-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.listing-card-body > p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  flex: 1;
+}
+
+.listing-card-bottom {
+  margin-top: 8px;
+}
+
+.listing-add {
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  padding: 11px 14px;
+  font: 600 13px Manrope, sans-serif;
+}
+
+.listing-add:hover,
+.listing-secondary:hover {
+  opacity: .8;
+}
+
+.listing-empty {
+  text-align: center;
+  padding: 55px 15px;
+  background: var(--color-panel-bg);
+  border-radius: 16px;
+}
+
+.listing-more {
+  display: block;
+  width: auto;
+  margin: 28px auto 0;
+}
+
+.listing-page [hidden] {
+  display: none;
+}
+
+.listing-status {
+  min-height: 24px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.listing-page :focus-visible {
+  outline: 2px solid var(--color-icon);
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .listing-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .listing-page {
+    padding: 20px 16px 40px;
+  }
+
+  .listing-controls,
+  .listing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Adapt the shared header only on this page, without editing shared CSS. */
+@media (max-width: 760px) {
+  body:has(.listing-page) .site-header {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  body:has(.listing-page) .site-nav {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
+
+/* Category navigation and clearly separated menu sections */
+
+.listing-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--color-dot);
+  margin-bottom: 24px;
+}
+
+.listing-categories button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid var(--color-dot);
+  border-radius: 10px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 600 14px Manrope, sans-serif;
+}
+
+.listing-categories button[aria-pressed="true"] {
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  border-color: var(--color-btn-bg);
+}
+
+.listing-categories button span {
+  font-size: 12px;
+  opacity: .8;
+}
+
+.listing-sections {
+  display: grid;
+  gap: 42px;
+}
+
+.listing-section + .listing-section {
+  border-top: 1px solid var(--color-dot);
+  padding-top: 30px;
+}
+
+.listing-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.listing-section-heading h2 {
+  font: 700 34px/1.2 'EB Garamond', serif;
+  color: var(--color-heading);
+}
+
+.listing-section-heading span {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.listing-card {
+  border: 1px solid var(--color-dot);
+  min-width: 0;
+}
+
+.listing-card img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+.listing-card h3 {
+  min-height: 2.2em;
+}
+
+.listing-card-body > p {
+  min-height: 3em;
+  line-height: 1.5;
+}
+
+.listing-card-bottom {
+  flex-wrap: wrap;
+}
+
+.listing-add {
+  min-height: 42px;
+}
+
+@media (max-width: 540px) {
+  .listing-categories {
+    gap: 8px;
+  }
+
+  .listing-categories button {
+    padding: 10px 12px;
+  }
+
+  .listing-card h3,
+  .listing-card-body > p {
+    min-height: 0;
+  }
+
+  .listing-section-heading h2 {
+    font-size: 29px;
+  }
+}
+
+/* Member 4: consistent card rhythm for the expanded menu. */
+
+.listing-card > a {
+  display: block;
+}
+
+.listing-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.listing-card-bottom {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.listing-card h3 a {
+  color: inherit;
+}
+
+.listing-section-heading {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-dot);
+}
+
+.listing-quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--color-dot);
+  border-radius: 10px;
+  padding: 3px;
+  white-space: nowrap;
+}
+
+.listing-quantity .listing-add {
+  padding: 0;
+  width: 38px;
+  min-height: 38px;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.listing-quantity span {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-text);
+}

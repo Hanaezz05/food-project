@@ -1,0 +1,236 @@
+body{
+    font-family:Manrope,Arial,sans-serif;
+    min-height:100vh;
+    display:flex; 
+    flex-direction:column
+}
+#site-footer{
+    margin-top:auto
+} 
+[hidden]{
+    display:none!important
+} 
+button,input,textarea{
+    font:inherit
+} 
+button{
+    cursor:pointer
+} 
+button:disabled{
+    opacity:.45;cursor:not-allowed
+} 
+:focus-visible{
+    outline:3px solid #d99119;
+    outline-offset:3px
+} 
+@media(max-width:760px){
+    .site-header{padding:16px;
+    flex-wrap:wrap;gap:14px}
+    .site-nav{order:3;width:100%;gap:16px;flex-wrap:wrap}
+    .site-nav a{font-size:17px}.site-footer{padding:22px 12px}}
+.cart-page{
+    width:min(1160px,94%);
+    margin:40px auto 64px}
+    
+.cart-back,.cart-muted{
+    color:var(--color-text-muted)
+}
+.cart-kicker,.auth-kicker{
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:700;
+    margin-top:28px
+}
+.cart-page h1{
+    font:700 54px 'EB Garamond',Georgia,serif;
+    margin:8px 0
+}
+.cart-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+    gap:24px;
+    margin-top:30px;
+    align-items:start
+}
+.cart-panel,.cart-item{
+    background:var(--color-panel-bg);
+    border:1px solid #8883;
+    border-radius:16px;
+    padding:24px
+}
+.cart-item{
+    display:grid;
+    grid-template-columns:100px 1fr auto;
+    gap:18px;
+    align-items:center;
+    margin-bottom:14px
+}
+.cart-item img{
+    width:100px;
+    height:100px;
+    object-fit:cover;
+    border-radius:12px
+}
+.cart-item h3{
+    font:700 24px 'EB Garamond',Georgia,serif
+}
+.cart-controls{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:12px
+}
+.cart-controls button{
+    border:1px solid #8886;
+    background:var(--color-bg);
+    color:inherit;
+    border-radius:8px;
+    width:34px;
+    height:34px
+}
+.cart-remove{
+    display:block;
+    border:0;
+    background:none;
+    color:inherit;
+    text-decoration:underline;
+    margin-top:12px
+}
+.cart-line{
+    display:flex;
+    justify-content:space-between;
+    margin:18px 0
+}
+.cart-total {
+  border-top: 1px solid #8886;
+  padding-top: 18px;
+}
+
+.cart-panel h2 {
+  font: 700 32px 'EB Garamond', Georgia, serif;
+}
+
+.cart-panel h3 {
+  margin: 20px 0 10px;
+}
+
+.cart-panel label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+.cart-panel input,
+.cart-panel textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #8887;
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.cart-panel textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.cart-primary {
+  display: block;
+  text-align: center;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: #23262d;
+  padding: 14px;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+.cart-panel .cart-muted {
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+#order-message:not(:empty) {
+  padding: 20px;
+  border: 1px solid #8886;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-page h1 {
+    font-size: 42px;
+  }
+
+  .cart-item {
+    grid-template-columns: 70px 1fr;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .cart-item img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .cart-item > div:last-child {
+    grid-column: 2;
+  }
+
+  .cart-panel {
+    padding: 18px;
+  }
+}
+
+#order-message.cart-message-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #eaf8ef;
+  color: #14532d;
+  border: 1px solid #70c493;
+}
+
+.cart-success-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #15803d;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cart-message-success strong,
+.cart-message-success span span {
+  display: block;
+}
+
+.cart-message-success strong {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+[data-theme="dark"] #order-message.cart-message-success {
+  background: #123525;
+  color: #bbf7d0;
+  border-color: #36865a;
+}
+
+#order-message.cart-message-error {
+  color: #b91c1c;
+  border-color: #dc2626;
+}
+
+[data-theme="dark"] #order-message.cart-message-error {
+  color: #fca5a5;
+}
