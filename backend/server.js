@@ -92,6 +92,69 @@ app.get('/api/items/:id', async (req, res, next) => {
 
 // ===== ITEMS: WRITE ROUTES (M3) =====
 
+// The only fields a client may send for a dish. Anything else (_id, createdAt...) is ignored.
+const ITEM_FIELDS = ['name', 'category', 'price', 'shortDesc', 'longDesc', 'image', 'rating', 'isAvailable'];
+
+// Copy only the allowed fields that were actually sent in the body
+function pickItemFields(body) {
+  const data = {};
+  if (!body || typeof body !== 'object') return data;
+  ITEM_FIELDS.forEach((field) => {
+    if (body[field] !== undefined) data[field] = body[field];
+  });
+  return data;
+}
+
+// Add a dish. 201 with the new dish, 400 if a field is missing or invalid
+app.post('/api/items', async (req, res, next) => {
+  try {
+    const data = pickItemFields(req.body);
+    const item = await FoodItem.create(data); // Mongoose checks the model rules here
+    res.status(201).json(item);
+  } catch (err) {
+    next(err); // ValidationError -> 400 in the global error handler
+  }
+});
+
+// Edit a dish. 400 bad id / empty body / invalid value, 404 not found, 200 updated dish
+app.put('/api/items/:id', async (req, res, next) => {
+  try {
+    if (!isValidId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid item id' });
+    }
+    const data = pickItemFields(req.body);
+    if (Object.keys(data).length === 0) {
+      return res.status(400).json({ error: 'No data provided to update' });
+    }
+    const item = await FoodItem.findByIdAndUpdate(req.params.id, data, {
+      new: true, // return the dish AFTER the change
+      runValidators: true, // apply the model rules (price >= 0, category list...) on update too
+    });
+    if (!item) {
+      return res.status(404).json({ error: 'Item not found' });
+    }
+    res.status(200).json(item);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Delete a dish. 400 bad id, 404 not found, 200 with the deleted dish
+app.delete('/api/items/:id', async (req, res, next) => {
+  try {
+    if (!isValidId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid item id' });
+    }
+    const item = await FoodItem.findByIdAndDelete(req.params.id);
+    if (!item) {
+      return res.status(404).json({ error: 'Item not found' });
+    }
+    res.status(200).json({ message: 'Item deleted', item });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // ===== REVIEWS ROUTES (M1) =====
 // Get reviews, newest first. Optional query: foodItem, limit
 app.get('/api/reviews', async (req, res, next) => {
