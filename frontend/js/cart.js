@@ -1,15 +1,34 @@
 // Shared cart logic
-// Each entry looks like { id: 1, qty: 2 }
+// Each entry looks like { id: "66f1a2b3c4d5e6f7a8b9c0d1", qty: 2 } (the MongoDB _id string)
 (function () {
   var KEY = "foodCart";
 
+  // A MongoDB _id is exactly 24 hexadecimal characters
+  function isValidId(id) {
+    return typeof id === "string" && /^[0-9a-fA-F]{24}$/.test(id);
+  }
+
+  // Turn whatever we receive (string or number) into a trimmed string
+  function toId(id) {
+    return String(id).trim();
+  }
+
   function getCart() {
+    var cart;
     try {
-      var cart = JSON.parse(localStorage.getItem(KEY));
-      return Array.isArray(cart) ? cart : [];
+      cart = JSON.parse(localStorage.getItem(KEY));
     } catch (e) {
       return [];
     }
+    if (!Array.isArray(cart)) return [];
+    // Silently drop old Phase 1 entries (numeric ids) and broken entries
+    var clean = cart.filter(function (entry) {
+      return entry && isValidId(entry.id) && Number(entry.qty) >= 1;
+    });
+    if (clean.length !== cart.length) {
+      localStorage.setItem(KEY, JSON.stringify(clean));
+    }
+    return clean;
   }
 
   function saveCart(cart) {
@@ -40,7 +59,8 @@
   }
 
   function addToCart(id, qty) {
-    id = Number(id);
+    id = toId(id);
+    if (!isValidId(id)) return; // never store an invalid id
     qty = Number(qty) || 1;
     if (qty < 1) qty = 1;
     var cart = getCart();
@@ -52,12 +72,12 @@
   }
 
   function removeFromCart(id) {
-    id = Number(id);
+    id = toId(id);
     saveCart(getCart().filter(function (entry) { return entry.id !== id; }));
   }
 
   function updateQuantity(id, qty) {
-    id = Number(id);
+    id = toId(id);
     qty = Number(qty);
     if (!qty || qty < 1) { removeFromCart(id); return; }
     var cart = getCart();
