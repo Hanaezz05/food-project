@@ -31,8 +31,64 @@ mongoose
 function isValidId(id) {
   return /^[0-9a-fA-F]{24}$/.test(id);
 }
-
 // ===== ITEMS: READ ROUTES (M2) =====
+// Paste this block between the M2 banner comments in backend/server.js.
+// It uses what Member 1's skeleton already has: app, FoodItem and isValidId().
+
+// Sort options allowed by the API contract. An unknown value falls back to newest.
+// The second key keeps the order stable when two dishes have the same price/rating/date.
+const ITEM_SORTS = {
+  price_asc: { price: 1, _id: 1 },
+  price_desc: { price: -1, _id: 1 },
+  rating_desc: { rating: -1, _id: 1 },
+  newest: { createdAt: -1, _id: -1 },
+};
+
+// Get all dishes. Optional query: category, search, available=true, sort
+app.get('/api/items', async (req, res, next) => {
+  try {
+    const { category, search, available, sort } = req.query;
+    const filter = {};
+
+    // Only plain strings are accepted. This blocks tricks like ?category[$ne]=x
+    if (typeof category === 'string' && category.trim()) {
+      filter.category = category.trim();
+    }
+
+    if (available === 'true') {
+      filter.isAvailable = true;
+    }
+
+    // Case-insensitive "contains" search on the name. Special characters are escaped
+    // so searching for "(" or "." cannot break the regular expression.
+    if (typeof search === 'string' && search.trim()) {
+      const escaped = search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.name = { $regex: escaped, $options: 'i' };
+    }
+
+    const sortBy = ITEM_SORTS[sort] || ITEM_SORTS.newest;
+    const items = await FoodItem.find(filter).sort(sortBy);
+    res.status(200).json(items); // an empty array is a normal answer
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Get one dish. 400 if the id is bad, 404 if it does not exist
+app.get('/api/items/:id', async (req, res, next) => {
+  try {
+    if (!isValidId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid item id' });
+    }
+    const item = await FoodItem.findById(req.params.id);
+    if (!item) {
+      return res.status(404).json({ error: 'Item not found' });
+    }
+    res.status(200).json(item);
+  } catch (err) {
+    next(err);
+  }
+});
 
 // ===== ITEMS: WRITE ROUTES (M3) =====
 
