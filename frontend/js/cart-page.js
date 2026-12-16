@@ -1,4 +1,3 @@
-
 (function () {
   const list = document.getElementById('cart-items');
   const empty = document.getElementById('cart-empty');
@@ -33,16 +32,39 @@
 
     try {
       // Fetch cart items from MongoDB through the API.
-      const entries = await Promise.all(
-        cart.map(async entry => ({
-          item: await getItemById(entry.id),
-          qty: Number(entry.qty)
-        }))
+      const results = await Promise.all(
+        cart.map(async entry => {
+          try {
+            return {
+              id: entry.id,
+              item: await getItemById(entry.id),
+              qty: Number(entry.qty)
+            };
+          } catch (error) {
+            // Dish was deleted by the admin: skip it
+            if (error.message === 'Item not found') {
+              return { id: entry.id, item: null, qty: 0 };
+            }
+            throw error;
+          }
+        })
       );
 
       if (version !== renderVersion) return;
 
+      // Remove deleted dishes from the cart, keep the valid ones
+      const removed = results.filter(r => !r.item);
+      removed.forEach(r => removeFromCart(r.id));
+      const entries = results.filter(r => r.item && r.qty >= 1);
+
       list.replaceChildren();
+
+      if (removed.length) {
+        const notice = document.createElement('p');
+        notice.textContent =
+          'Some dishes are no longer available and were removed from your cart.';
+        list.append(notice);
+      }
 
       let total = 0;
 
