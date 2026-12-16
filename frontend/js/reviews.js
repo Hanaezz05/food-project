@@ -81,13 +81,23 @@
   form.appendChild(message);
   container.appendChild(title);
   container.appendChild(form);
+function showMessage(text, isError) {
+  message.textContent = text;
 
-  function showMessage(text, isError) {
-    message.textContent = text;
-    // Same error colors as .auth-error in auth.css (light / dark)
-    var dark = document.documentElement.getAttribute("data-theme") === "dark";
-    message.style.color = isError ? (dark ? "#ffb4ab" : "#b42318") : "";
-  }
+  message.style.cssText =
+    "display:block;visibility:visible;opacity:1;" +
+    "margin-top:15px;padding:12px 16px;" +
+    "border-radius:10px;font-weight:600;";
+
+  message.style.backgroundColor =
+    isError ? "#FDE8E7" : "#E8F5E9";
+
+  message.style.color =
+    isError ? "#B42318" : "#166534";
+
+  message.style.border =
+    isError ? "1px solid #F5B7B1" : "1px solid #A5D6A7";
+}
 
   // ---- Send the form ----
   form.addEventListener("submit", async function (event) {
@@ -112,7 +122,7 @@
 
     try {
       await createReview(data); // from api.js; throws with the server's error text
-      showMessage("Thank you for your review!", false);
+      showMessage("✓ Review submitted successfully! Thank you for your feedback.", false);
       form.reset();
       if (typeof window.loadReviews === "function") {
         window.loadReviews(); // M2's function: refresh the list without reloading
