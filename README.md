@@ -347,10 +347,4 @@ The project applies full-stack web development concepts, including API communica
 
 Developed by the LOQMA Team | 2026
 
-## Admin Page Screenshots
 
-### Light
-![Admin light](docs/screenshots/admin-light.png)
-
-### Dark
-![Admin dark](docs/screenshots/admin-dark.png)
