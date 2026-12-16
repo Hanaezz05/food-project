@@ -14,7 +14,7 @@
 
   var headerHTML =
     '<header class="site-header">' +
-      '<a class="site-logo" href="' + root + 'index.html">LOGO</a>' +
+      '<a class="site-logo" href="' + root + 'index.html">LOQMA</a>' +
       '<nav class="site-nav">' +
         '<a href="' + root + 'index.html">Home</a>' +
         '<a href="' + pages + 'listing.html">Menu</a>' +
