@@ -1,22 +1,197 @@
-// Member 4: render the menu and combine search, category and sorting.
+// Member 5: load menu dishes from the API and keep the existing grouped card layout.
 (function () {
+  'use strict';
+
   const search = document.getElementById('listing-search');
   const categoryBar = document.getElementById('listing-categories');
   const heading = document.getElementById('listing-heading');
-  let selectedCategory = 'all';
   const sort = document.getElementById('listing-sort');
   const grid = document.getElementById('listing-grid');
   const count = document.getElementById('listing-count');
   const empty = document.getElementById('listing-empty');
   const status = document.getElementById('listing-status');
+  const reset = document.getElementById('listing-reset');
 
-  // Build the category options from the shared data.
-  const categories = [...new Set(items.map(item => item.category))];
-  categoryBar.innerHTML = ['all', ...categories].map(name => `
-    <button type="button" data-category="${name}" aria-pressed="${name === 'all'}">
-      ${name === 'all' ? 'All items' : name}
-      <span>${name === 'all' ? items.length : items.filter(item => item.category === name).length}</span>
-    </button>`).join('');
+  // These are the four category values fixed by the team's shared API contract.
+  const categories = ['Burgers', 'Pizza', 'Desserts', 'Drinks'];
+  let selectedCategory = 'all';
+  let allItems = [];
+  let visibleItems = [];
+  let requestNumber = 0;
+
+  function showStatus(message) {
+    status.textContent = message;
+  }
+
+  function renderCategoryButtons() {
+    categoryBar.innerHTML = ['all', ...categories].map(name => {
+      const total = name === 'all'
+        ? allItems.length
+        : allItems.filter(item => item.category === name).length;
+      return `
+        <button type="button" data-category="${name}" aria-pressed="${name === selectedCategory}">
+          ${name === 'all' ? 'All items' : name}
+          <span>${total}</span>
+        </button>`;
+    }).join('');
+  }
+
+  function cartQuantity(id) {
+    if (typeof window.getCart !== 'function') return 0;
+    const entry = window.getCart().find(item => item.id === String(id));
+    return entry ? entry.qty : 0;
+  }
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function cartControl(item) {
+    const id = String(item._id);
+    const qty = cartQuantity(id);
+    function button(text, label, action) {
+      const node = element('button', 'listing-add', text);
+      node.type = 'button';
+      node.dataset.id = id;
+      if (action) node.dataset.action = action;
+      node.setAttribute('aria-label', label);
+      return node;
+    }
+    if (qty > 0) {
+      const group = element('div', 'listing-quantity');
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', `Quantity for ${item.name}`);
+      const quantity = element('span', '', qty);
+      quantity.setAttribute('aria-live', 'polite');
+      group.append(button('−', `Decrease ${item.name}`, 'minus'), quantity,
+        button('+', `Increase ${item.name}`, 'plus'));
+      return group;
+    }
+    return button('Add to cart', `Add ${item.name} to cart`);
+  }
+
+  function syncCartControls() {
+    grid.querySelectorAll('.listing-cart-control').forEach(container => {
+      const item = visibleItems.find(dish => String(dish._id) === container.dataset.item);
+      if (item) container.replaceChildren(cartControl(item));
+    });
+  }
+
+  function sortInBrowser(items) {
+    const results = items.slice();
+    // The API supports price_asc, price_desc and rating_desc. Name sorting is a
+    // Phase 1 option, so it is deliberately applied in the browser after fetching.
+    if (sort.value === 'name') {
+      results.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return results;
+  }
+
+  function renderCards(items) {
+    function card(item) {
+      const href = `details.html?id=${encodeURIComponent(String(item._id))}`;
+      const article = element('article', 'listing-card');
+      const imageLink = element('a');
+      imageLink.href = href;
+      imageLink.setAttribute('aria-label', `View ${item.name}`);
+      const image = element('img');
+      image.alt = `${item.name} serving suggestion`;
+      image.loading = 'lazy';
+      image.addEventListener('error', () => {
+        image.src = itemImageUrl({});
+      }, { once: true });
+      image.src = itemImageUrl(item);
+      imageLink.append(image);
+      const body = element('div', 'listing-card-body');
+      const meta = element('div', 'listing-card-meta');
+      const rating = Number(item.rating).toFixed(1);
+      const stars = element('span', 'listing-rating', `★ ${rating}`);
+      stars.setAttribute('aria-label', `Rating ${rating} out of 5`);
+      meta.append(element('span', '', item.category), stars);
+      const title = element('h3');
+      const titleLink = element('a', '', item.name);
+      titleLink.href = href;
+      title.append(titleLink);
+      const bottom = element('div', 'listing-card-bottom');
+      const controls = element('div', 'listing-cart-control');
+      controls.dataset.item = String(item._id);
+      controls.append(cartControl(item));
+      bottom.append(element('strong', '', `${item.price} EGP`), controls);
+      body.append(meta, title, element('p', '', item.shortDesc), bottom);
+      article.append(imageLink, body);
+      return article;
+    }
+
+    // Keep the original category groups and card classes.
+    grid.replaceChildren();
+    categories.forEach(name => {
+      const group = items.filter(item => item.category === name);
+      if (!group.length) return;
+      const section = element('section', 'listing-section');
+      section.setAttribute('aria-label', name);
+      const header = element('div', 'listing-section-heading');
+      header.append(element('h2', '', name), element('span', '', `${group.length} items`));
+      const cards = element('div', 'listing-grid');
+      group.forEach(item => cards.append(card(item)));
+      section.append(header, cards);
+      grid.append(section);
+    });
+
+    heading.textContent = selectedCategory === 'all' ? 'All dishes' : selectedCategory;
+    count.textContent = `${items.length} dishes found`;
+    empty.hidden = items.length !== 0;
+    categoryBar.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.category === selectedCategory));
+    });
+  }
+
+  async function refresh() {
+    const thisRequest = ++requestNumber;
+    showStatus('Loading...');
+    empty.hidden = true;
+    grid.innerHTML = '';
+
+    const filters = { available: true };
+    if (selectedCategory !== 'all') filters.category = selectedCategory;
+    const query = search.value.trim();
+    if (query) filters.search = query;
+
+    // Send supported sort values to the API. Name sort is handled locally.
+    if (sort.value === 'price-low') filters.sort = 'price_asc';
+    if (sort.value === 'price-high') filters.sort = 'price_desc';
+    if (sort.value === 'rating') filters.sort = 'rating_desc';
+
+    try {
+      const items = await getItems(filters);
+      if (thisRequest !== requestNumber) return; // ignore an older, slower response
+      visibleItems = sortInBrowser(items);
+      showStatus('');
+      renderCards(visibleItems);
+    } catch (error) {
+      if (thisRequest !== requestNumber) return;
+      visibleItems = [];
+      grid.innerHTML = '';
+      empty.hidden = true;
+      showStatus(`Could not load dishes. ${error.message || 'Please check your connection and try again.'}`);
+      count.textContent = '';
+    }
+  }
+
+  async function init() {
+    showStatus('Loading...');
+    try {
+      // Load once to calculate the category counts without using frontend hard-coded dishes.
+      allItems = await getItems({ available: true });
+      renderCategoryButtons();
+      await refresh();
+    } catch (error) {
+      showStatus(`Could not load dishes. ${error.message || 'Please check your connection and try again.'}`);
+      count.textContent = '';
+    }
+  }
 
   categoryBar.addEventListener('click', event => {
     const button = event.target.closest('button[data-category]');
@@ -25,94 +200,53 @@
     refresh();
   });
 
-  function getResults() {
-    const query = search.value.trim().toLowerCase();
-    const results = items.filter(item => {
-      const matchesSearch = (item.name + ' ' + item.shortDesc + ' ' + item.category).toLowerCase().includes(query);
-      const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
-      return matchesSearch && matchesCategory;
-    });
-    // filter() creates a new array, so sorting does not change shared data.
-    if (sort.value === 'price-low') results.sort((a, b) => a.price - b.price);
-    if (sort.value === 'price-high') results.sort((a, b) => b.price - a.price);
-    if (sort.value === 'rating') results.sort((a, b) => b.rating - a.rating);
-    if (sort.value === 'name') results.sort((a, b) => a.name.localeCompare(b.name));
-    return results;
-  }
-
-  function quantity(id) { return typeof window.getCart === 'function' ? (window.getCart().find(e => e.id === id)?.qty || 0) : 0; }
-  function cartControl(item) {
-    const qty = quantity(item.id);
-    return qty ? `<div class="listing-quantity" role="group" aria-label="Quantity for ${item.name}"><button type="button" class="listing-add" data-id="${item.id}" data-action="minus" aria-label="Decrease ${item.name}">−</button><span aria-live="polite">${qty}</span><button type="button" class="listing-add" data-id="${item.id}" data-action="plus" aria-label="Increase ${item.name}">+</button></div>` : `<button class="listing-add" data-id="${item.id}" type="button" aria-label="Add ${item.name} to cart">Add to cart</button>`;
-  }
-  function syncControls() {
-    grid.querySelectorAll('.listing-cart-control').forEach(el => {
-      const item = items.find(i => i.id === Number(el.dataset.item));
-      if (item) el.innerHTML = cartControl(item);
-    });
-  }
-  function render() {
-    const results = getResults();
-
-    // All card content comes from our own static data.js, not user input.
-    function card(item) { return `
-      <article class="listing-card">
-        <a href="details.html?id=${item.id}" aria-label="View ${item.name}"><img src="${item.image}" alt="${item.name} serving suggestion" loading="lazy"></a>
-        <div class="listing-card-body">
-          <div class="listing-card-meta"><span>${item.category}</span><span class="listing-rating" aria-label="Rating ${item.rating} out of 5">★ ${item.rating.toFixed(1)}</span></div>
-          <h3><a href="details.html?id=${item.id}">${item.name}</a></h3>
-          <p>${item.shortDesc}</p>
-          <div class="listing-card-bottom"><strong>${item.price} EGP</strong><div class="listing-cart-control" data-item="${item.id}">${cartControl(item)}</div></div>
-        </div>
-      </article>`; }
-    // Keep categories together even when a sort option is selected.
-    grid.innerHTML = categories.map(name => {
-      const group = results.filter(item => item.category === name);
-      if (!group.length) return '';
-      return `<section class="listing-section" aria-label="${name}">
-        <div class="listing-section-heading"><h2>${name}</h2><span>${group.length} items</span></div>
-        <div class="listing-grid">${group.map(card).join('')}</div>
-      </section>`;
-    }).join('');
-    heading.textContent = selectedCategory === 'all' ? 'All dishes' : selectedCategory;
-    count.textContent = `${results.length} of ${items.length} items`;
-    categoryBar.querySelectorAll('button').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.category === selectedCategory));
-    });
-    empty.hidden = results.length !== 0;
-  }
-
-  function refresh() { status.textContent = ''; render(); }
   search.addEventListener('input', refresh);
   sort.addEventListener('change', refresh);
-  document.getElementById('listing-reset').addEventListener('click', () => {
-    search.value = ''; selectedCategory = 'all'; sort.value = 'default'; refresh();
+
+  reset.addEventListener('click', () => {
+    search.value = '';
+    selectedCategory = 'all';
+    sort.value = 'default';
+    renderCategoryButtons();
+    refresh();
   });
 
-  // Member 5 owns cart.js. Do not create a second cart implementation.
+  // M3 owns cart.js. This page only calls its existing public functions with MongoDB IDs.
   grid.addEventListener('click', event => {
     const button = event.target.closest('.listing-add');
     if (!button) return;
-    const id = Number(button.dataset.id);
-    if (typeof window.addToCart !== 'function' && typeof addToCart !== 'function') {
-      status.textContent = 'Cart is not connected yet. Please try again after integration.';
+
+    const id = button.dataset.id; // keep MongoDB _id as a string; never convert to Number
+    const item = visibleItems.find(dish => String(dish._id) === id);
+    if (!item) return;
+
+    if (typeof window.addToCart !== 'function' || typeof window.updateQuantity !== 'function') {
+      showStatus('Cart is not connected yet. Please try again after integration.');
       return;
     }
+
     try {
       if (button.dataset.action === 'minus') {
-        updateQuantity(id, quantity(id) - 1);
-        status.textContent = 'Cart quantity updated.';
+        window.updateQuantity(id, cartQuantity(id) - 1);
+        showStatus('Cart quantity updated.');
+      } else if (button.dataset.action === 'plus') {
+        window.addToCart(id);
+        showStatus(`${item.name} added to cart.`);
       } else {
-        addToCart(id);
-        status.textContent = items.find(item => item.id === id).name + ' added to cart.';
+        window.addToCart(id);
+        showStatus(`${item.name} added to cart.`);
       }
-      syncControls();
-      const next = grid.querySelector(`.listing-cart-control[data-item="${id}"]`);
-      if (next) (next.querySelector(`[data-action="${button.dataset.action || 'plus'}"]`) || next.querySelector('button'))?.focus();
+      syncCartControls();
       if (typeof window.updateCartCount === 'function') window.updateCartCount();
-    } catch (error) { status.textContent = 'Could not add this item. Please try again.'; }
+    } catch (error) {
+      showStatus('Could not update your cart. Please try again.');
+    }
   });
-  window.addEventListener("storage", e => { if (e.key === "foodCart") syncControls(); });
-  window.addEventListener("pageshow", syncControls);
-  render();
+
+  window.addEventListener('storage', event => {
+    if (event.key === 'foodCart') syncCartControls();
+  });
+  window.addEventListener('pageshow', syncCartControls);
+
+  init();
 })();
