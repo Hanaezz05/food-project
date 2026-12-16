@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Loqma</title>
+
+  <script src="../js/session.js"></script>
+  <script src="../js/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Manrope:wght@500;600&family=Playfair+Display+SC:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="admin-page">
+    <h1>Manage dishes</h1>
+    <p class="admin-muted">Add, edit or delete dishes on the menu.</p>
+
+    <section class="admin-panel">
+      <h2 id="admin-form-title">Add a dish</h2>
+      <form id="admin-form" novalidate>
+        <label for="admin-name">Name</label>
+        <input id="admin-name" type="text">
+
+        <label for="admin-category">Category</label>
+        <select id="admin-category">
+          <option value="Burgers">Burgers</option>
+          <option value="Pizza">Pizza</option>
+          <option value="Desserts">Desserts</option>
+          <option value="Drinks">Drinks</option>
+        </select>
+
+        <label for="admin-price">Price (EGP)</label>
+        <input id="admin-price" type="number" min="0" step="1">
+
+        <label for="admin-short">Short description</label>
+        <input id="admin-short" type="text">
+
+        <label for="admin-long">Long description</label>
+        <textarea id="admin-long" rows="3"></textarea>
+
+        <label for="admin-image">Image file name</label>
+        <input id="admin-image" type="text" placeholder="classic-cheeseburger.jpg">
+        <small class="admin-muted">A file inside assets/images/items/. Leave empty to use the default picture.</small>
+
+        <label for="admin-rating">Rating (0 to 5)</label>
+        <input id="admin-rating" type="number" min="0" max="5" step="0.1" value="4">
+
+        <label class="admin-check">
+          <input id="admin-available" type="checkbox" checked> Available
+        </label>
+
+        <div class="admin-buttons">
+          <button id="admin-save" type="submit" class="admin-primary">Save</button>
+          <button id="admin-cancel" type="button" class="admin-secondary" hidden>Cancel edit</button>
+        </div>
+        <p id="admin-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="admin-panel">
+      <h2>All dishes</h2>
+      <p id="admin-status" class="admin-muted" role="status"></p>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th><th>Category</th><th>Price</th><th>Rating</th><th>Available</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/components.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

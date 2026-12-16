@@ -19,6 +19,7 @@
         '<a href="' + root + 'index.html">Home</a>' +
         '<a href="' + pages + 'listing.html">Menu</a>' +
         '<a href="' + pages + 'about.html">About</a>' +
+        '<a href="' + pages + 'admin.html">Admin</a>' +
         '<span id="account-nav"></span>' +
         '<a href="' + pages + 'cart.html">Cart (<span id="cart-count">' + cartCount() + '</span>)</a>' +
       '</nav>' +

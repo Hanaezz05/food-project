@@ -346,3 +346,5 @@ The project applies full-stack web development concepts, including API communica
 ---
 
 Developed by the LOQMA Team | 2026
+
+
